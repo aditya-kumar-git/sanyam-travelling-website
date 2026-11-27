@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="description" content="Jain International – tour and travel agency in Rohini, Delhi. Flights, cruises, hotels, rail, forex, visas and custom tours, with Silver, Gold and Platinum memberships.">
+<title>Jain International</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: navy hero led by an animated services bento → plans as boarding passes → comparison ledger → savings calculator → contact desk */
+:root{
+  --navy:#1B2F52; --navy-deep:#11203A; --gold:#C8A464; --gold-bright:#DDBE80; --gold-soft:#EADBB8;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F8F5EE; --tint:#FBF8F2; --ink:#1B2F52; --ink-soft:#56627A; --line:#E9E1D0;
+  --hero-bg:#FFFFFF; --hero-ink:#1B2F52; --hero-soft:#56627A; --board:#0D1830; --board-cell:#17264A;
+  color-scheme:light;
+  --gold-ink:#8C6A2B;
+  --f-display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --wrap:1160px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink)}
+.section{padding-block:clamp(64px,9vw,112px)}
+.section-head{display:grid;gap:14px;max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+.section-head h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.section-head p{color:var(--ink-soft);font-size:1.05rem}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--f-display);font-weight:600;font-size:1.3rem;color:var(--navy)}
+.brand span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.24em;color:var(--gold-ink)}
+@media (max-width:420px){.brand span{display:none}}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--ink-soft);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav-links a:hover{color:var(--gold-ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s;font-family:var(--f-body)}
+.btn-gold{background:var(--gold);color:#13213B}
+.btn-gold:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--navy);color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#FFFFFF}
+.nav .btn{padding:9px 16px;font-size:.85rem}
+@media (max-width:860px){.nav-links a:not(.btn){display:none}}
+
+/* HERO */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden;isolation:isolate}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .wrap{padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,72px)}
+.hero-intro{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(2.5rem,6.4vw,5.2rem);font-weight:600;color:var(--hero-ink);letter-spacing:-.02em;margin-top:16px}
+.hero h1 span{color:var(--gold-ink);font-style:italic;font-weight:400}
+.hero .lede{font-size:1.08rem;color:var(--hero-soft);max-width:38ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .eyebrow{color:var(--gold-ink)}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d3{animation-delay:.32s}.rise.d4{animation-delay:.45s}
+@keyframes rise{from{transform:translateY(22px);opacity:.001}to{transform:none;opacity:1}}
+@media (max-width:860px){.hero-intro{grid-template-columns:1fr}}
+
+/* Services bento: the hero */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(180px,auto);gap:14px;margin-top:clamp(32px,5vw,52px);
+  grid-template-areas:"f f c h" "f f r x" "v v t t"}
+.tile{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;background:var(--tint);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:6px;color:var(--hero-ink);text-decoration:none;min-width:0;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s;animation:tileIn .8s cubic-bezier(.2,.7,.2,1) both}
+.tile:hover,.tile:focus-visible{transform:translateY(-5px);border-color:var(--gold);background:#FFFFFF}
+@keyframes tileIn{from{transform:translateY(26px) scale(.98);opacity:.001}to{transform:none;opacity:1}}
+.tile:nth-child(2){animation-delay:.08s}.tile:nth-child(3){animation-delay:.14s}.tile:nth-child(4){animation-delay:.2s}.tile:nth-child(5){animation-delay:.26s}.tile:nth-child(6){animation-delay:.32s}.tile:nth-child(7){animation-delay:.38s}
+.tile .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;gap:10px}
+.tile .ico{width:44px;height:44px;border-radius:12px;border:1px solid rgba(200,164,100,.45);display:grid;place-items:center;background:#FFFFFF;transition:background .35s,transform .45s}
+.tile .ico svg{width:22px;height:22px;stroke:var(--gold-ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.tile:hover .ico{background:var(--gold);transform:rotate(-8deg)}
+.tile:hover .ico svg{stroke:#13213B}
+.tile .code{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.22em;color:var(--gold-ink)}
+.tile h3{font-size:1.55rem;margin-top:18px}
+.tile p{font-size:.86rem;color:var(--hero-soft);line-height:1.5;max-width:34ch}
+.tile .go{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.2em;color:var(--gold-ink);margin-top:6px;display:inline-flex;gap:6px;transition:gap .3s}
+.tile:hover .go{gap:12px}
+.fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.t-f{grid-area:f}.t-c{grid-area:c}.t-h{grid-area:h}.t-r{grid-area:r}.t-x{grid-area:x}.t-v{grid-area:v}.t-t{grid-area:t}
+.t-f h3{font-size:clamp(2.2rem,4.4vw,3.4rem);color:var(--navy)}
+.t-f p{font-size:1rem}
+.t-f .stat{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.16em;color:var(--hero-soft)}
+.t-f .stat b{display:block;font-family:var(--f-display);font-size:1.5rem;letter-spacing:0;color:var(--hero-ink);font-weight:600}
+/* per-tile motion */
+.fx-wave{position:absolute;left:0;right:0;bottom:-6px;height:70px;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q30 4 60 20 T120 20' fill='none' stroke='%23C8A464' stroke-width='1.5'/%3E%3Cpath d='M0 32 Q30 18 60 32 T120 32' fill='none' stroke='%23C8A464' stroke-width='1' opacity='.6'/%3E%3C/svg%3E") repeat-x 0 0/120px 40px;animation:wave 6s linear infinite}
+.fx-wave.b{bottom:18px;opacity:.18;animation-duration:9s;animation-direction:reverse}
+@keyframes wave{to{background-position:120px 0}}
+.fx-win{position:absolute;right:18px;top:18px;display:grid;grid-template-columns:repeat(4,9px);gap:6px;opacity:.9}
+.fx-win i{width:9px;height:11px;border-radius:2px;background:rgba(200,164,100,.22);animation:lit 5s infinite}
+.fx-win i:nth-child(3n){animation-delay:1.2s}.fx-win i:nth-child(4n+1){animation-delay:2.6s}.fx-win i:nth-child(5n){animation-delay:3.7s}
+@keyframes lit{0%,40%{background:rgba(200,164,100,.15)}50%,85%{background:var(--gold-bright);box-shadow:0 0 8px rgba(221,190,128,.6)}100%{background:rgba(200,164,100,.15)}}
+.fx-track{position:absolute;left:-10px;right:-10px;bottom:22px;height:18px;transform:rotate(-4deg);border-block:2px solid rgba(200,164,100,.35);background:repeating-linear-gradient(90deg,rgba(200,164,100,.3) 0 3px,transparent 3px 16px);animation:rail 1.2s linear infinite;opacity:.8}
+@keyframes rail{to{background-position:16px 0}}
+.fx-fx{position:absolute;right:14px;top:70px;bottom:0;width:48px;overflow:hidden;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.fx-fx div{display:flex;flex-direction:column;gap:8px;font-family:var(--f-mono);font-size:.7rem;color:rgba(140,106,43,.45);animation:up 12s linear infinite;text-align:right}
+@keyframes up{to{transform:translateY(-50%)}}
+.fx-stamp{position:absolute;right:22px;top:50%;width:118px;height:118px;margin-top:-59px;border:2px solid rgba(200,164,100,.45);border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.fx-stamp::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(200,164,100,.4);border-radius:50%}
+.fx-stamp span{font-family:var(--f-mono);font-weight:700;font-size:.72rem;letter-spacing:.2em;color:rgba(140,106,43,.75);text-align:center;line-height:1.5}
+.tile:hover .fx-stamp{transform:rotate(-4deg) scale(1.08)}
+.t-v p,.t-t p{max-width:30ch}
+.fx-pins{position:absolute;right:0;top:0;bottom:0;width:58%}
+.fx-pins path{stroke-dasharray:4 7;animation:march 2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-22}}
+.fx-pins circle{animation:pin 2.4s ease-in-out infinite}
+.fx-pins circle:nth-of-type(2){animation-delay:.6s}.fx-pins circle:nth-of-type(3){animation-delay:1.2s}
+@keyframes pin{50%{r:7}}
+.fx-arc{position:absolute;inset:0;width:100%;height:100%}
+
+@media (max-width:860px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"f f" "c h" "r x" "v v" "t t";grid-auto-rows:minmax(170px,auto)}
+  .t-f{min-height:300px}
+  .fx-stamp{width:90px;height:90px;margin-top:-45px;right:14px}
+  .t-v p,.t-t p{max-width:22ch}
+}
+@media (max-width:420px){.tile{padding:16px;border-radius:18px}.tile h3{font-size:1.3rem}.tile p{font-size:.8rem}.fx-win{display:none}.fx-fx{display:none}}
+
+/* Marquee */
+.marquee{background:var(--gold);color:#13213B;overflow:hidden;border-block:1px solid rgba(0,0,0,.08)}
+.marquee-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.marquee-track span{font-family:var(--f-display);font-style:italic;font-size:1.25rem;padding:14px 26px;white-space:nowrap}
+.marquee-track span::before{content:"✦";font-style:normal;font-size:.8rem;margin-right:26px;opacity:.6}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Services rail line */
+.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);position:relative}
+.rail::before{content:"";position:absolute;left:3%;right:3%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px);animation:dash 1.4s linear infinite}
+@keyframes dash{to{background-position:18px 0}}
+.stop{display:grid;gap:10px;justify-items:start;padding-right:14px;min-width:0}
+.stop .node{width:56px;height:56px;border-radius:50%;background:var(--surface);border:2px solid var(--gold);display:grid;place-items:center;position:relative;z-index:1;transition:background .3s,transform .3s}
+.stop .node svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.stop:hover .node{background:var(--navy);transform:translateY(-4px)}
+.stop:hover .node svg{stroke:var(--gold-bright)}
+.stop .code{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.2em;color:var(--gold-ink);margin-top:6px}
+.stop h3{font-size:1.2rem}
+.stop p{font-size:.88rem;color:var(--ink-soft);line-height:1.5}
+@media (max-width:960px){
+  .rail{grid-template-columns:1fr;gap:0}
+  .rail::before{left:27px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--gold) 0 10px,transparent 10px 18px);animation:none}
+  .stop{grid-template-columns:56px 1fr;column-gap:18px;row-gap:2px;padding:0 0 26px}
+  .stop .node{grid-row:span 3}
+  .stop .code{margin-top:4px}
+}
+
+/* Fee-back band */
+.feeback{background:var(--surface-2);color:var(--ink);position:relative;overflow:hidden;border-block:1px solid var(--line)}
+.feeback .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,6vw,72px)}
+.stamp{width:150px;height:150px;position:relative}
+.stamp svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp text{font-family:var(--f-mono);font-size:10.5px;letter-spacing:3.2px;fill:var(--gold-ink)}
+.stamp b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:2.3rem;color:var(--gold-ink);font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feeback h2{font-size:clamp(1.9rem,4vw,2.9rem);color:var(--navy)}
+.feeback p{color:var(--ink-soft);margin-top:10px;max-width:52ch;font-size:1.05rem}
+@media (max-width:800px){.feeback .wrap{grid-template-columns:1fr;justify-items:start}.stamp{width:120px;height:120px}.stamp b{font-size:1.9rem}}
+
+/* Boarding passes */
+.passes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pass{background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;min-width:0}
+.pass:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 28px 50px -24px rgba(17,32,58,.25)}
+.pass-top{padding:26px 26px 22px}
+.pass-meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.2em;color:var(--ink-soft)}
+.pass h3{font-family:var(--f-mono);font-weight:700;font-size:1.05rem;letter-spacing:.38em;margin-top:22px;color:var(--gold-ink)}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.price b{font-family:var(--f-display);font-size:3.1rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.price span{color:var(--ink-soft);font-size:.9rem}
+.pass .for{color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.fields div{display:grid;gap:2px;min-width:0}
+.fields small{font-family:var(--f-mono);font-size:.56rem;letter-spacing:.18em;color:var(--ink-soft);text-transform:uppercase}
+.fields strong{font-family:var(--f-mono);font-size:.95rem;font-variant-numeric:tabular-nums}
+.perf{position:relative;height:22px;margin:0 -1px}
+.perf::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:2px dashed var(--line)}
+.perf::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 50%,var(--bg) 11px,transparent 12px),radial-gradient(circle at 100% 50%,var(--bg) 11px,transparent 12px)}
+.pass-body{padding:12px 26px 26px;display:flex;flex-direction:column;gap:20px;flex:1}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.93rem}
+.perks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.perks li::before{content:"";width:14px;height:14px;margin-top:4px;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle,var(--gold) 0 3px,transparent 3.5px)}
+.barcode{margin-top:auto;height:44px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px);opacity:.75}
+.pass .btn{justify-content:center;margin-top:auto}
+.btn-navy{background:var(--navy);color:#F3ECDD}
+.btn-navy:hover{transform:translateY(-2px);background:var(--navy-deep)}
+
+.pass.gold{background:var(--navy);color:#F3ECDD;border-color:var(--gold)}
+.pass.gold .pass-meta,.pass.gold .price span,.pass.gold .for,.pass.gold .fields small{color:#AFB8CB}
+.pass.gold h3,.pass.gold .price b{color:var(--gold-bright)}
+.pass.gold .fields{border-color:rgba(200,164,100,.3)}
+.pass.gold .perf::before{border-color:rgba(200,164,100,.35)}
+.pass.gold .barcode{background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 4px,var(--gold) 4px 5px,transparent 5px 8px,var(--gold) 8px 11px,transparent 11px 13px)}
+.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#13213B;font-family:var(--f-mono);font-size:.64rem;font-weight:700;letter-spacing:.22em;padding:6px 14px;border-radius:999px;white-space:nowrap}
+@media (max-width:980px){.passes{grid-template-columns:1fr;max-width:480px;margin:0 auto;gap:34px}}
+
+/* Comparison */
+.compare-wrap{margin-top:64px}
+.compare-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.compare-head h3{font-size:1.6rem}
+.compare-head p{color:var(--ink-soft);font-size:.9rem}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.92rem}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.22em;color:var(--gold-ink);background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--surface-2)}
+td small{display:block;color:var(--ink-soft);font-size:.76rem}
+td:nth-child(3){background:color-mix(in srgb,var(--gold) 12%,transparent);font-weight:600}
+.tick{color:var(--gold-ink);font-weight:700}
+.dash{color:var(--line);font-weight:700}
+
+/* Perks */
+.perk-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.perk{grid-column:span 2;padding:26px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.perk:nth-child(4),.perk:nth-child(5){grid-column:span 3}
+.perk .ico{width:40px;height:40px;border-radius:10px;background:var(--navy);display:grid;place-items:center;margin-bottom:8px}
+.perk .ico svg{width:20px;height:20px;stroke:var(--gold-bright);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.perk h3{font-family:var(--f-body);font-weight:700;font-size:1.05rem}
+.perk p{color:var(--ink-soft);font-size:.93rem}
+@media (max-width:860px){.perk-grid{grid-template-columns:1fr}.perk,.perk:nth-child(4),.perk:nth-child(5){grid-column:auto}}
+
+/* Calculator */
+.calc{background:var(--surface-2)}
+.calc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.controls{display:grid;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.controls label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+.controls output{font-family:var(--f-display);font-size:1.7rem;color:var(--gold-ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;background:var(--surface-2);padding:5px;border-radius:12px}
+.seg button{border:0;background:transparent;padding:10px 6px;border-radius:9px;font-family:var(--f-body);font-weight:600;font-size:.9rem;color:var(--ink-soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--gold-bright)}
+.hint{font-size:.8rem;color:var(--ink-soft);line-height:1.5}
+.results{display:grid;gap:14px}
+.res{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.res.best{border-color:var(--gold);transform:translateX(6px)}
+.res .nm{font-family:var(--f-mono);font-weight:700;letter-spacing:.24em;font-size:.82rem}
+.res .bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.res .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.res .amt{font-family:var(--f-display);font-size:1.45rem;font-variant-numeric:tabular-nums;text-align:right;min-width:6ch}
+.res .sub{grid-column:1 / -1;font-size:.82rem;color:var(--ink-soft);margin-top:-6px}
+.res .tag{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.16em;color:var(--gold-ink);margin-left:8px}
+.reco{padding:18px 20px;border-radius:14px;background:var(--navy);color:#F3ECDD;font-size:.95rem}
+.reco b{color:var(--gold-bright)}
+@media (max-width:860px){.calc-grid{grid-template-columns:1fr}.res{grid-template-columns:84px 1fr auto;gap:12px;padding:16px}.res.best{transform:none}}
+
+/* Join steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:20px;border-top:2px solid var(--gold);display:grid;gap:8px}
+.steps li::before{content:"Step " counter(s);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.22em;color:var(--gold-ink);text-transform:uppercase}
+.steps h3{font-size:1.45rem}
+.steps p{color:var(--ink-soft)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
+.contact .wrap{padding-block:clamp(64px,8vw,96px)}
+.contact h2{font-size:clamp(2.2rem,5vw,3.6rem);color:var(--navy);max-width:16ch}
+.contact .eyebrow{color:var(--gold-ink)}
+.people{display:grid;grid-template-columns:repeat(2,1fr) 1.2fr;gap:20px;margin-top:44px}
+.person,.addr{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.person small,.addr small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.26em;color:var(--gold-ink)}
+.person .num{font-family:var(--f-display);font-size:1.7rem;font-variant-numeric:tabular-nums;user-select:all;color:var(--navy)}
+.person .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{font:600 .8rem var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid rgba(200,164,100,.6);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.chip:hover{background:var(--gold);color:#13213B;border-color:var(--gold)}
+.addr p{color:var(--ink-soft);line-height:1.7}
+.fine{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-soft);line-height:1.7;max-width:90ch}
+.foot-brand{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;color:var(--ink-soft)}
+@media (max-width:860px){.people{grid-template-columns:1fr}}
+
+/* Membership, consolidated */
+.mship-head{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,48px);align-items:end;margin-bottom:clamp(36px,5vw,52px)}
+.mship-head .section-head{margin-bottom:0}
+.join-line{list-style:none;margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);display:grid;gap:10px;font-size:.92rem}
+.join-line li{display:flex;gap:12px;align-items:center}
+.join-line b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#FFFFFF;display:grid;place-items:center;font:700 .75rem var(--f-mono)}
+@media (max-width:860px){.mship-head{grid-template-columns:1fr}}
+.ribbon.alt{background:#FFFFFF;color:var(--navy);border:1px solid var(--navy)}
+.every{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:32px;padding:18px 22px;border-radius:14px;border:1px dashed var(--gold);background:var(--tint)}
+.every-lab{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+.every ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.every li{padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;font-weight:600}
+.more{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;font-family:var(--f-display);font-size:1.25rem;font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary i{font-style:normal;font-family:var(--f-mono);font-size:1.3rem;color:var(--gold-ink);transition:transform .3s}
+.more[open] summary i{transform:rotate(45deg)}
+.more[open] summary{border-bottom:1px solid var(--line)}
+.more .table-scroll{border:0;border-radius:0 0 14px 14px}
+.more .calc-grid{padding:22px}
+.more .controls{background:var(--surface-2)}
+.more .seg{background:var(--surface)}
+
+/* Enquiry form */
+.enquire{background:var(--surface-2);border-top:1px solid var(--line)}
+.enq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+.enq-intro{display:grid;gap:14px}
+.enq-intro h2{font-size:clamp(2rem,4.4vw,3rem)}
+.enq-intro>p{color:var(--ink-soft);font-size:1.05rem}
+.enq-points{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.enq-points li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-weight:600;font-size:.95rem}
+.enq-points li::before{content:"";width:14px;height:14px;margin-top:5px;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle,var(--gold) 0 3px,transparent 3.5px)}
+.enq-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr .7fr;gap:14px}
+@media (max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.fld{display:grid;gap:6px;min-width:0;border:0;margin:0;padding:0}
+.fld label,.fld legend{font-weight:600;font-size:.88rem;padding:0}
+.fld legend{margin-bottom:6px}
+.fld em{font-style:normal;color:var(--gold-ink)}
+.fld label span{font-weight:400;color:var(--ink-soft);font-size:.8rem;margin-left:4px}
+.fld input,.fld textarea{width:100%;font:500 .95rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.fld input[aria-invalid="true"]{border-color:#B4432F}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;font-weight:600;background:var(--bg);transition:background .2s,border-color .2s,color .2s}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.btn-wide{justify-content:center;width:100%;padding-block:14px;font-size:1rem}
+.err{color:#B4432F;font-weight:600;font-size:.9rem}
+.sent{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+.sent-h{font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.sent p{color:var(--ink-soft);font-size:.92rem}
+.sent pre{margin:0;white-space:pre-wrap;font:500 .82rem/1.6 var(--f-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);overflow-x:auto}
+.sent-row{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.enq-grid{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--gold);color:#13213B;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .plane{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Jain International</b><span>TOUR &amp; TRAVEL</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#plans">Membership</a>
+      <a href="#enquire">Enquire</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold" href="https://wa.me/917683045310" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="route-svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path id="route" d="M -40 560 C 260 420, 420 120, 760 150 S 1150 300, 1260 80" fill="none" stroke="rgba(200,164,100,.35)" stroke-width="1.6" stroke-dasharray="3 9"/>
+    <path d="M -40 600 C 300 520, 600 560, 1260 380" fill="none" stroke="rgba(200,164,100,.14)" stroke-width="1.2" stroke-dasharray="2 10"/>
+    <circle cx="760" cy="150" r="4" fill="#C8A464"/><circle cx="760" cy="150" r="12" fill="none" stroke="rgba(200,164,100,.4)"><animate attributeName="r" values="6;22;6" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/></circle>
+  </svg>
+  <div class="wrap">
+    <div class="hero-intro">
+      <div>
+        <p class="eyebrow rise">Jain International · Tours · Holidays · Visas</p>
+        <h1 class="rise d1">Every part of your trip, <span>from one desk.</span></h1>
+      </div>
+      <div class="rise d2">
+        <p class="lede">Flights, cruises, hotels, rail, forex, visas and custom tours, handled by one team in Rohini that knows your family and your dates.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#enquire">Plan my trip</a>
+          <a class="btn btn-ghost" href="#plans">See membership</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento" id="services">
+      <a class="tile t-f" href="https://wa.me/917683045310?text=Hi,%20I%20need%20help%20booking%20flights" target="_blank" rel="noopener">
+        <svg class="fx fx-arc" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path id="arcF" d="M30 250 C 120 60, 300 40, 380 120" fill="none" stroke="rgba(200,164,100,.45)" stroke-width="1.5" stroke-dasharray="3 8"/>
+          <circle cx="30" cy="250" r="4" fill="#C8A464"/><circle cx="380" cy="120" r="4" fill="#C8A464"/>
+          <g class="plane"><path d="M0 -7 L4 -2 L16 -1 L16 1 L4 2 L0 7 L-2 7 L0 2 L-8 1.5 L-11 5 L-13 5 L-11 0 L-13 -5 L-11 -5 L-8 -1.5 L0 -2 L-2 -7 Z" fill="#B08D4C"/><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#arcF"/></animateMotion></g>
+        </svg>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-7 2-6-5-2 1 4 6-4 1-2-2-1 1 3 4z"/><path d="M3 21h18"/></svg></span><span class="code">FLT · DEL</span></div>
+        <h3>Flights</h3>
+        <p>Domestic and international fares, with a 24-hour fare hold while the family decides.</p>
+        <div class="stat"><span><b>24 hrs</b>FARE HOLD</span><span><b>2 / yr</b>FREE DATE CHANGES</span></div>
+        <span class="go">ENQUIRE →</span>
+      </a>
+      <a class="tile t-c" href="https://wa.me/917683045310?text=Hi,%20I%20am%20interested%20in%20a%20cruise" target="_blank" rel="noopener">
+        <div class="fx" aria-hidden="true"><div class="fx-wave"></div><div class="fx-wave b"></div></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15h18l-2 4H5z"/><path d="M6 15V9h12v6"/><path d="M10 9V5h4v4"/></svg></span><span class="code">CRU</span></div>
+        <h3>Cruises</h3>
+        <p>Ocean and river sailings.</p>
+      </a>
+      <a class="tile t-h" href="https://wa.me/917683045310?text=Hi,%20I%20need%20a%20hotel%20booking" target="_blank" rel="noopener">
+        <div class="fx-win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></span></div>
+        <h3>Hotels</h3>
+        <p>Member rates across India.</p>
+      </a>
+      <a class="tile t-r" href="https://wa.me/917683045310?text=Hi,%20I%20need%20help%20with%20train%20tickets" target="_blank" rel="noopener">
+        <div class="fx" aria-hidden="true"><div class="fx-track"></div></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M8 21l2-4M16 21l-2-4"/></svg></span><span class="code">IRCTC</span></div>
+        <h3>Rail</h3>
+        <p>Priority booking and PNR tracking.</p>
+      </a>
+      <a class="tile t-x" href="https://wa.me/917683045310?text=Hi,%20I%20need%20foreign%20currency" target="_blank" rel="noopener">
+        <div class="fx-fx" aria-hidden="true"><div><span>USD</span><span>EUR</span><span>GBP</span><span>AED</span><span>THB</span><span>SGD</span><span>JPY</span><span>CHF</span><span>USD</span><span>EUR</span><span>GBP</span><span>AED</span><span>THB</span><span>SGD</span><span>JPY</span><span>CHF</span></div></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M11 8c2 0 3 1 3 3s-2 3-4 3l4 4"/></svg></span></div>
+        <h3>Forex</h3>
+        <p>195+ countries, doorstep delivery.</p>
+      </a>
+      <a class="tile t-v" href="https://wa.me/917683045310?text=Hi,%20I%20need%20help%20with%20a%20visa" target="_blank" rel="noopener">
+        <div class="fx-stamp" aria-hidden="true"><span>VISA<br>APPROVED</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></span><span class="code">VISA</span></div>
+        <h3>Visas &amp; passports</h3>
+        <p>Tourist, business, transit and family visas, filed and followed up for you.</p>
+        <span class="go">ENQUIRE →</span>
+      </a>
+      <a class="tile t-t" href="https://wa.me/917683045310?text=Hi,%20I%20want%20to%20plan%20a%20custom%20tour" target="_blank" rel="noopener">
+        <svg class="fx-pins" viewBox="0 0 200 160" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+          <path d="M40 120 C 70 60, 110 140, 140 70 S 185 40, 185 30" fill="none" stroke="rgba(200,164,100,.55)" stroke-width="1.6"/>
+          <circle cx="40" cy="120" r="5" fill="#C8A464"/><circle cx="140" cy="70" r="5" fill="#C8A464"/><circle cx="185" cy="30" r="5" fill="#DDBE80"/>
+        </svg>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="code">TOUR</span></div>
+        <h3>Custom tours</h3>
+        <p>Holiday packages planned around your dates, group and budget.</p>
+        <span class="go">ENQUIRE →</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Your membership pays for itself</span><span>Forex for 195+ countries</span><span>24/7 trip support</span><span>Fare hold for 24 hours</span><span>Member-only Diwali, summer &amp; New Year deals</span><span>Personal WhatsApp line</span>
+    <span>Your membership pays for itself</span><span>Forex for 195+ countries</span><span>24/7 trip support</span><span>Fare hold for 24 hours</span><span>Member-only Diwali, summer &amp; New Year deals</span><span>Personal WhatsApp line</span>
+  </div>
+</div>
+
+<section class="section mship" id="plans" aria-labelledby="plansH">
+  <div class="wrap">
+    <div class="mship-head">
+      <div class="section-head">
+        <p class="eyebrow">Membership · valid 12 months</p>
+        <h2 id="plansH">Pick a plan. Your fee comes back to you.</h2>
+        <p>Your full membership fee is returned as travel credit on your first holiday package booking.</p>
+      </div>
+      <ol class="join-line" aria-label="How to join">
+        <li><b>1</b>Choose a plan</li>
+        <li><b>2</b>Call, WhatsApp or visit our Rohini office</li>
+        <li><b>3</b>Pay and start saving the same day</li>
+      </ol>
+    </div>
+
+    <div class="passes">
+      <article class="pass">
+        <div class="pass-top">
+          <div class="pass-meta"><span>JAIN INTL · MEMBER PASS</span><span>CLASS S</span></div>
+          <h3>SILVER</h3>
+          <div class="price"><b>₹499</b><span>/ year</span></div>
+          <p class="for">For 1–2 trips a year</p>
+          <div class="fields">
+            <div><small>Members</small><strong>1</strong></div>
+            <div><small>Package off</small><strong>3%</strong></div>
+            <div><small>Valid</small><strong>12 MO</strong></div>
+          </div>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="pass-body">
+          <ul class="perks">
+            <li>3% off holiday packages</li>
+            <li>Help booking IRCTC train tickets</li>
+            <li>All member benefits listed below</li>
+          </ul>
+          <a class="btn btn-navy" href="https://wa.me/917683045310?text=Hi%2C%20I%27d%20like%20to%20join%20the%20Silver%20membership" target="_blank" rel="noopener">Join Silver</a>
+        </div>
+      </article>
+
+      <article class="pass gold">
+        <span class="ribbon">MOST POPULAR</span>
+        <div class="pass-top">
+          <div class="pass-meta"><span>JAIN INTL · MEMBER PASS</span><span>CLASS G</span></div>
+          <h3>GOLD</h3>
+          <div class="price"><b>₹1,499</b><span>/ year</span></div>
+          <p class="for">For couples and regular travellers</p>
+          <div class="fields">
+            <div><small>Members</small><strong>2</strong></div>
+            <div><small>Package off</small><strong>5%</strong></div>
+            <div><small>Date change</small><strong>1/YR</strong></div>
+          </div>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="pass-body">
+          <ul class="perks">
+            <li>Covers you and your spouse</li>
+            <li>Free tourist and business visa help</li>
+            <li>Upgrade to refundable flight fares</li>
+            <li>1 free date change a year, with meal</li>
+            <li>Insurance on domestic trips</li>
+          </ul>
+          <a class="btn btn-gold" href="https://wa.me/917683045310?text=Hi%2C%20I%27d%20like%20to%20join%20the%20Gold%20membership" target="_blank" rel="noopener">Join Gold</a>
+        </div>
+      </article>
+
+      <article class="pass">
+        <span class="ribbon alt">BEST VALUE</span>
+        <div class="pass-top">
+          <div class="pass-meta"><span>JAIN INTL · MEMBER PASS</span><span>CLASS P</span></div>
+          <h3>PLATINUM</h3>
+          <div class="price"><b>₹2,999</b><span>/ year</span></div>
+          <p class="for">For families and frequent flyers</p>
+          <div class="fields">
+            <div><small>Members</small><strong>5</strong></div>
+            <div><small>Package off</small><strong>10%</strong></div>
+            <div><small>Date change</small><strong>2/YR</strong></div>
+          </div>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="pass-body">
+          <ul class="perks">
+            <li>Covers a family of up to 5</li>
+            <li>All visa types, handled with priority</li>
+            <li>Upgrade to fully refundable flight fares</li>
+            <li>Best forex rates with doorstep delivery</li>
+            <li>Insurance on all trips, including abroad</li>
+          </ul>
+          <a class="btn btn-navy" href="https://wa.me/917683045310?text=Hi%2C%20I%27d%20like%20to%20join%20the%20Platinum%20membership" target="_blank" rel="noopener">Join Platinum</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="every" aria-label="Included in every plan">
+      <span class="every-lab">Every plan includes</span>
+      <ul>
+        <li>Personal WhatsApp line</li>
+        <li>24/7 trip support</li>
+        <li>Member-only festive deals</li>
+        <li>24-hour fare hold</li>
+        <li>Member rates on hotels &amp; resorts</li>
+      </ul>
+    </div>
+
+    <details class="more" id="compare">
+      <summary><span>Compare every benefit</span><i aria-hidden="true">+</i></summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Benefit</th><th scope="col">SILVER</th><th scope="col">GOLD</th><th scope="col">PLATINUM</th></tr></thead>
+          <tbody>
+            <tr><td>Members covered</td><td>1 person</td><td>2 (you + spouse)</td><td>Family of up to 5</td></tr>
+            <tr><td>Discount on holiday packages</td><td>3% off</td><td>5% off</td><td>Up to 10% off</td></tr>
+            <tr><td>Free visa &amp; passport help<small>Tourist, business, transit, family/spouse</small></td><td class="dash">—</td><td>Tourist &amp; business visas</td><td>All visa types, priority</td></tr>
+            <tr><td>Forex for 195+ countries<small>USD, EUR, GBP, AED, THB and more</small></td><td class="dash">—</td><td>Better exchange rates</td><td>Best rates + doorstep delivery</td></tr>
+            <tr><td>Train ticket booking<small>IRCTC train tickets</small></td><td>Booking help</td><td>Priority train booking</td><td>Priority booking + PNR tracking &amp; confirmation</td></tr>
+            <tr><td>Free flight date change &amp; meal<small>In-flight meal added to your booking</small></td><td class="dash">—</td><td>1 per year + meal</td><td>2 per year + meals</td></tr>
+            <tr><td>Flight booking type<small>Free fare upgrade on your bookings</small></td><td class="dash">—</td><td>Upgrade to refundable</td><td>Upgrade to fully refundable</td></tr>
+            <tr><td>Complimentary travel insurance</td><td class="dash">—</td><td>Domestic trips</td><td>All trips, incl. abroad</td></tr>
+            <tr><td>Birthday / anniversary surprise<small>Room upgrade or free sightseeing</small></td><td class="dash">—</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+            <tr><td>Early access to group tours</td><td class="dash">—</td><td class="tick">✓</td><td>First priority</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="more" id="savings">
+      <summary><span>Estimate your savings</span><i aria-hidden="true">+</i></summary>
+      <div class="calc-grid">
+        <div class="controls">
+          <div>
+            <label for="spend">Holiday package spend this year <output id="spendOut">₹1,50,000</output></label>
+            <input type="range" id="spend" min="20000" max="600000" step="5000" value="150000">
+          </div>
+          <div>
+            <label id="tlab">Who's travelling</label>
+            <div class="seg" role="group" aria-labelledby="tlab">
+              <button type="button" id="t1" data-t="1" aria-pressed="false">Just me</button>
+              <button type="button" id="t2" data-t="2" aria-pressed="true">Couple</button>
+              <button type="button" id="t5" data-t="5" aria-pressed="false">Family (3–5)</button>
+            </div>
+          </div>
+          <p class="hint">Estimates only. Discounts apply to the package price, not to airline taxes, government charges or visa fees. Platinum shows the maximum 10% discount.</p>
+        </div>
+        <div class="results" id="results" aria-live="polite"></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section enquire" id="enquire" aria-labelledby="enqH">
+  <div class="wrap enq-grid">
+    <div class="enq-intro">
+      <p class="eyebrow">Plan a trip</p>
+      <h2 id="enqH">Tell us where you're headed. We'll call you back.</h2>
+      <p>Share a few details and send them to our team on WhatsApp. Manoj or Saksham will get back to you with options and prices.</p>
+      <ul class="enq-points">
+        <li>Reply on the same working day</li>
+        <li>No charge for a quote</li>
+        <li>Holidays, flights, visas, forex and more</li>
+      </ul>
+    </div>
+
+    <form class="enq-form" id="enqForm" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="enquiry">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="row2">
+        <div class="fld"><label for="f-name">Full name <em>*</em></label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Rohit Sharma"></div>
+        <div class="fld"><label for="f-phone">Phone / WhatsApp <em>*</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98XXX XXXXX"></div>
+      </div>
+      <div class="fld"><label for="f-email">Email <span>optional</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+
+      <fieldset class="fld">
+        <legend>What do you need?</legend>
+        <div class="chips" id="f-need">
+          <label><input type="checkbox" name="need" value="Holiday package"><span>Holiday package</span></label>
+          <label><input type="checkbox" name="need" value="Flights"><span>Flights</span></label>
+          <label><input type="checkbox" name="need" value="Hotels"><span>Hotels</span></label>
+          <label><input type="checkbox" name="need" value="Train tickets"><span>Train tickets</span></label>
+          <label><input type="checkbox" name="need" value="Visa"><span>Visa</span></label>
+          <label><input type="checkbox" name="need" value="Forex"><span>Forex</span></label>
+          <label><input type="checkbox" name="need" value="Cruise"><span>Cruise</span></label>
+          <label><input type="checkbox" name="need" value="Membership"><span>Membership</span></label>
+        </div>
+      </fieldset>
+
+      <div class="fld"><label for="f-dest">Destination</label><input id="f-dest" name="dest" type="text" placeholder="e.g. Kashmir, Dubai, Bali"></div>
+      <div class="row3">
+        <div class="fld"><label for="f-from">From</label><input id="f-from" name="from" type="date"></div>
+        <div class="fld"><label for="f-to">To</label><input id="f-to" name="to" type="date"></div>
+        <div class="fld"><label for="f-pax">Travellers</label><input id="f-pax" name="pax" type="number" min="1" max="50" value="2"></div>
+      </div>
+      <div class="fld"><label for="f-msg">Anything else <span>optional</span></label><textarea id="f-msg" name="msg" rows="3" placeholder="Budget, hotel preference, special requests"></textarea></div>
+
+      <p class="err" id="f-err" role="alert" hidden></p>
+      <button class="btn btn-gold btn-wide" type="submit">Prepare my enquiry</button>
+
+      <div class="sent" id="f-done" hidden>
+        <p class="sent-h">Your enquiry is ready.</p>
+        <p>Tap below to send it to our team on WhatsApp. If WhatsApp doesn't open, copy the details and message us on +91 76830 45310.</p>
+        <pre id="f-preview"></pre>
+        <div class="sent-row">
+          <a class="btn btn-gold" id="f-wa1" href="https://wa.me/917683045310" target="_blank" rel="noopener">Send to Saksham on WhatsApp</a>
+          <a class="btn btn-ghost" id="f-wa2" href="https://wa.me/919213497044" target="_blank" rel="noopener">Send to Manoj</a>
+          <button class="btn btn-ghost" type="button" id="f-copy">Copy details</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact the desk</p>
+    <h2>Call, WhatsApp or drop by.</h2>
+    <div class="people">
+      <div class="person">
+        <small>MANOJ JAIN</small>
+        <span class="num" id="n1">+91 92134 97044</span>
+        <div class="row">
+          <a class="chip" href="https://wa.me/919213497044" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="chip" type="button" data-copy="n1">Copy number</button>
+        </div>
+      </div>
+      <div class="person">
+        <small>SAKSHAM JAIN</small>
+        <span class="num" id="n2">+91 76830 45310</span>
+        <div class="row">
+          <a class="chip" href="https://wa.me/917683045310" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="chip" type="button" data-copy="n2">Copy number</button>
+        </div>
+      </div>
+      <div class="addr">
+        <small>OFFICE</small>
+        <p>Flat No. 20, Shop No. 2, Pocket 25, Gate No. 3,<br>Sector 24, Rohini, Delhi – 110085</p>
+        <div class="row"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Pocket+25+Sector+24+Rohini+Delhi+110085" target="_blank" rel="noopener">Open in Maps</a></div>
+      </div>
+    </div>
+    <p class="fine">Membership valid for 12 months from the date of joining. Fee-back credit applies to the first holiday package booked during membership. Package discounts do not apply to airline taxes, government charges or visa fees. Terms &amp; conditions apply.</p>
+    <div class="foot-brand"><span>JAIN INTERNATIONAL</span><span>FLIGHTS · CRUISES · HOTELS · RAIL · FOREX · VISAS · CUSTOM TOURS</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Savings estimator
+  const plans = [
+    {n:"SILVER", fee:499, rate:.03, cover:1},
+    {n:"GOLD", fee:1499, rate:.05, cover:2},
+    {n:"PLATINUM", fee:2999, rate:.10, cover:5}
+  ];
+  const inr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+  const spend = document.getElementById('spend');
+  const out = document.getElementById('spendOut');
+  const res = document.getElementById('results');
+  let travellers = 2;
+  res.innerHTML = plans.map(p=>`<div class="res" id="r-${p.n}"><span class="nm">${p.n}</span><span class="bar"><i></i></span><span class="amt">₹0</span><span class="sub"></span></div>`).join('') + `<div class="reco" id="reco"></div>`;
+
+  function calc(){
+    const s = +spend.value;
+    out.textContent = inr(s);
+    const max = s * .10;
+    let best = null;
+    plans.forEach(p=>{
+      const save = s * p.rate;
+      const fits = travellers <= p.cover;
+      const el = document.getElementById('r-'+p.n);
+      el.querySelector('i').style.width = (max ? save/max*100 : 0) + '%';
+      el.querySelector('.amt').textContent = inr(save);
+      el.querySelector('.sub').innerHTML = `Fee ${inr(p.fee)}, returned as credit on your first package` + (fits ? '' : `<span class="tag">COVERS ${p.cover}</span>`);
+      el.style.opacity = fits ? 1 : .55;
+      if(fits && !best) best = p;
+      el.classList.remove('best');
+    });
+    const pick = plans.filter(p=>travellers<=p.cover).sort((a,b)=>b.rate-a.rate)[0];
+    const cheapest = plans.find(p=>travellers<=p.cover);
+    document.getElementById('r-'+pick.n).classList.add('best');
+    const who = travellers===1?'travelling solo':travellers===2?'travelling as a couple':'travelling as a family';
+    document.getElementById('reco').innerHTML = pick===cheapest
+      ? `<b>${pick.n}</b> is the plan that covers you ${who}. On ${inr(s)} of packages you'd save about <b>${inr(s*pick.rate)}</b>, and your ${inr(pick.fee)} fee comes back as credit.`
+      : `${who[0].toUpperCase()+who.slice(1)}, <b>${pick.n}</b> saves the most: about <b>${inr(s*pick.rate)}</b> on ${inr(s)} of packages, plus your ${inr(pick.fee)} fee back as credit.`;
+  }
+  spend.addEventListener('input', calc);
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); travellers = +b.dataset.t; calc();
+  }));
+  calc();
+
+  // Copy numbers
+  const toast = document.getElementById('toast');
+  function show(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+    const el = document.getElementById(b.dataset.copy);
+    const txt = el.textContent.trim();
+    const fallback = ()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Number selected, copy it from your menu')};
+    try{ navigator.clipboard.writeText(txt).then(()=>show('Copied '+txt), fallback); }catch(e){ fallback(); }
+  }));
+
+  // Enquiry form -> WhatsApp message
+  const form=document.getElementById('enqForm');
+  const err=document.getElementById('f-err'), done=document.getElementById('f-done'), pre=document.getElementById('f-preview');
+  const fmt=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y};
+  let lastMsg='';
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    const name=v('f-name'), phone=v('f-phone'), email=v('f-email');
+    const nameEl=document.getElementById('f-name'), phoneEl=document.getElementById('f-phone');
+    const digits=phone.replace(/\D/g,'');
+    nameEl.setAttribute('aria-invalid', name? 'false':'true');
+    phoneEl.setAttribute('aria-invalid', digits.length>=10? 'false':'true');
+    if(!name||digits.length<10){err.textContent=!name?'Please enter your name.':'Please enter a phone number with at least 10 digits.';err.hidden=false;(!name?nameEl:phoneEl).focus();return}
+    err.hidden=true;
+    const needs=[...form.querySelectorAll('input[name=need]:checked')].map(i=>i.value);
+    const from=fmt(v('f-from')), to=fmt(v('f-to')), dest=v('f-dest'), pax=v('f-pax'), msg=v('f-msg');
+    const lines=['Hi Jain International, I would like a travel quote.','','Name: '+name,'Phone: '+phone];
+    if(email) lines.push('Email: '+email);
+    if(needs.length) lines.push('Looking for: '+needs.join(', '));
+    if(dest) lines.push('Destination: '+dest);
+    if(from||to) lines.push('Dates: '+(from||'?')+' to '+(to||'?'));
+    if(pax) lines.push('Travellers: '+pax);
+    if(msg) lines.push('Notes: '+msg);
+    lastMsg=lines.join('\n');
+    try{
+      const fd=new FormData(form);
+      fd.set('need', needs.join(', '));
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).catch(()=>{});
+    }catch(_){}
+    pre.textContent=lastMsg;
+    const t=encodeURIComponent(lastMsg);
+    document.getElementById('f-wa1').href='https://wa.me/917683045310?text='+t;
+    document.getElementById('f-wa2').href='https://wa.me/919213497044?text='+t;
+    done.hidden=false;
+    done.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+  });
+  document.getElementById('f-copy').addEventListener('click',()=>{
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Details selected, copy them from your menu')};
+    try{navigator.clipboard.writeText(lastMsg).then(()=>show('Details copied'),fallback)}catch(e){fallback()}
+  });
+})();
+</script>
+
+</body></html>
